@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd"[]>
+<mapper namespace="com.hmdp.mapper.ScheduleMapper">
+  <update id="reservePublication">UPDATE tb_schedule SET published_flag=1 WHERE id=#{id} AND booking_type='EXPERT' AND closed_flag=0 AND published_flag=0</update>
+  <select id="selectAvailable" resultType="map">SELECT * FROM tb_schedule WHERE doctor_id=#{doctorId} AND start_time&gt;#{now} AND start_time&lt;#{until} ORDER BY start_time</select>
+  <select id="selectForUpdate" resultType="com.hmdp.entity.Schedule">SELECT * FROM tb_schedule WHERE id=#{id} FOR UPDATE</select>
+  <update id="decreaseStock">UPDATE tb_schedule SET remaining=remaining-1 WHERE id=#{id} AND remaining&gt;0</update>
+  <update id="restoreStock">UPDATE tb_schedule SET remaining=remaining+1 WHERE id=#{id} AND remaining&lt;capacity</update>
+  <select id="countOverlaps" resultType="int">SELECT COUNT(*) FROM tb_schedule WHERE doctor_id=#{doctorId} AND start_time&lt;#{endTime} AND end_time&gt;#{startTime}</select>
+</mapper>

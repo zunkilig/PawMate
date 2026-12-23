@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd"[]>
+<mapper namespace="com.hmdp.mapper.AppointmentMapper">
+  <select id="selectForUpdate" resultType="com.hmdp.entity.Appointment">SELECT * FROM tb_appointment WHERE id=#{id} FOR UPDATE</select>
+  <select id="selectOwnedForUpdate" resultType="com.hmdp.entity.Appointment">SELECT * FROM tb_appointment WHERE id=#{id} AND user_id=#{userId} FOR UPDATE</select>
+  <update id="cancelOwned">UPDATE tb_appointment SET status='CANCELLED',active_flag=NULL,cancel_time=CURRENT_TIMESTAMP WHERE id=#{id}</update>
+  <update id="complete">UPDATE tb_appointment SET status='COMPLETED' WHERE id=#{id}</update>
+  <select id="selectMine" resultType="map">
+ SELECT a.*,p.name AS pet_name,d.name AS doctor_name,h.name AS hospital_name,s.start_time,s.end_time
+ FROM tb_appointment a JOIN tb_pet p ON a.pet_id=p.id JOIN tb_schedule s ON a.schedule_id=s.id
+ JOIN tb_doctor d ON s.doctor_id=d.id JOIN tb_shop h ON d.hospital_id=h.id
+ WHERE a.user_id=#{userId} ORDER BY a.create_time DESC
+</select>
+  <select id="selectForStaff" resultType="map">
+ SELECT a.*,p.name AS pet_name,p.species,p.notes AS pet_notes,d.name AS doctor_name,s.start_time,m.diagnosis,m.advice,m.drug_notes,m.check_notes
+ FROM tb_appointment a JOIN tb_pet p ON a.pet_id=p.id JOIN tb_schedule s ON a.schedule_id=s.id
+ JOIN tb_doctor d ON s.doctor_id=d.id LEFT JOIN tb_medical_record m ON m.appointment_id=a.id
+ <if test="doctorId != null">WHERE s.doctor_id=#{doctorId}</if>
+ ORDER BY a.create_time DESC LIMIT 200
+</select>
+</mapper>

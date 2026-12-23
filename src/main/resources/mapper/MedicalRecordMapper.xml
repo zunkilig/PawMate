@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd"[]>
+<mapper namespace="com.hmdp.mapper.MedicalRecordMapper">
+  <select id="selectMine" resultType="map">SELECT m.*,p.name AS pet_name,d.name AS doctor_name FROM tb_medical_record m JOIN tb_appointment a ON m.appointment_id=a.id JOIN tb_pet p ON a.pet_id=p.id JOIN tb_doctor d ON m.doctor_id=d.id WHERE a.user_id=#{userId} ORDER BY m.create_time DESC</select>
+</mapper>

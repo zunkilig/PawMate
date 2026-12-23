@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hmdp.mapper.ReviewMapper"><select id="publicList" resultType="map">SELECT r.id,r.doctor_id,r.hospital_id,d.name AS doctor_name,u.nick_name,r.communication,r.waiting,r.friendliness,r.content,r.reply,r.create_time FROM tb_review r JOIN tb_user u ON r.user_id=u.id JOIN tb_doctor d ON r.doctor_id=d.id <if test="doctor != null">WHERE r.doctor_id=#{doctor}</if> ORDER BY r.create_time DESC LIMIT 100</select></mapper>

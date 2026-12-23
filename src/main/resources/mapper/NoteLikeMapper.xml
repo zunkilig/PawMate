@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd"[]>
+<mapper namespace="com.hmdp.mapper.NoteLikeMapper">
+  <select id="countByUser" resultType="int">SELECT COUNT(*) FROM tb_note_like WHERE blog_id=#{blogId} AND user_id=#{userId}</select>
+  <insert id="insertLike">INSERT INTO tb_note_like(blog_id,user_id,created_at) VALUES(#{blogId},#{userId},#{createdAt})</insert>
+  <delete id="deleteLike">DELETE FROM tb_note_like WHERE blog_id=#{blogId} AND user_id=#{userId}</delete>
+  <select id="selectByBlog" resultType="com.hmdp.entity.NoteLike">SELECT * FROM tb_note_like WHERE blog_id=#{blogId} ORDER BY created_at,user_id</select>
+</mapper>

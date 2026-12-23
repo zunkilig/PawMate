@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd"[]>
+<mapper namespace="com.hmdp.mapper.DoctorMapper">
+  <select id="selectByHospital" resultType="map">SELECT * FROM tb_doctor WHERE hospital_id=#{hospitalId} ORDER BY id</select>
+  <select id="selectForUpdate" resultType="com.hmdp.entity.Doctor">SELECT * FROM tb_doctor WHERE id=#{id} FOR UPDATE</select>
+</mapper>

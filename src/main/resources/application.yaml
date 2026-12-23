@@ -1,0 +1,36 @@
+server:
+  port: ${SERVER_PORT:18081}
+spring:
+  application:
+    name: pet-care-platform
+  profiles:
+    default: demo
+  redis:
+    host: ${REDIS_HOST:127.0.0.1}
+    port: ${REDIS_PORT:6379}
+    password: ${REDIS_PASSWORD:}
+    timeout: 3s
+    lettuce:
+      pool:
+        max-active: 16
+        max-idle: 8
+        min-idle: 0
+  jackson:
+    default-property-inclusion: non_null
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 6MB
+mybatis-plus:
+  type-aliases-package: com.hmdp.entity
+  configuration:
+    map-underscore-to-camel-case: true
+petcare:
+  demo-sms: ${DEMO_SMS:false}
+  seed: ${SEED_DATA:false}
+  worker-enabled: ${ORDER_WORKER:true}
+  admin-ids: ${ADMIN_IDS:}
+  upload-dir: ${UPLOAD_DIR:./data/uploads}
+logging:
+  level:
+    com.hmdp: info
