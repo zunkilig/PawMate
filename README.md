@@ -72,6 +72,3 @@ MySQL 配置：执行 src/main/resources/db/petcare-schema.sql，设置 SPRING_P
 
 运行截图待可用 Redis 环境下启动服务后补充。
 
-## 来源与使用
-
-在获准公开的黑马点评衍生代码基础上改造宠物医疗业务，保留 com.hmdp 包名和原有来源信息。维护者小zun。未附通用开源许可证，第三方依赖及原代码仍遵循各自授权。
