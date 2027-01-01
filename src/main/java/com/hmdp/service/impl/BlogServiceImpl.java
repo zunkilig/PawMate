@@ -17,7 +17,7 @@ import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.support.TransactionTemplate;
 
-/** 对照黑马点评BlogServiceImpl：保留笔记、点赞、推送结构；持久化SQL均通过Mapper。 */
+/** 处理社区笔记、点赞和动态推送，通过 Mapper 持久化数据。 */
 @Service
 public class BlogServiceImpl extends ServiceImpl<BlogMapper, Blog> implements IBlogService {
   @Resource private IUserService userService;

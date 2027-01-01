@@ -4,7 +4,7 @@ import com.hmdp.dto.*;
 import com.hmdp.entity.*;
 import java.util.*;
 
-/** 业务接口，命名与黑马点评 IShopService 保持一致。 */
+/** 记录医院访问量并提供统计概览。 */
 public interface IStatisticsService {
   void visit(
       long hospital,

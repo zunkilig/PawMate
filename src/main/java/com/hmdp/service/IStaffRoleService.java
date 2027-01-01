@@ -5,7 +5,7 @@ import com.hmdp.dto.*;
 import com.hmdp.entity.*;
 import java.util.*;
 
-/** 业务接口，命名与黑马点评 IShopService 保持一致。 */
+/** 查询用户角色并校验工作人员权限。 */
 public interface IStaffRoleService extends IService<StaffRole> {
   Map<String, Object> role(long user);
 

@@ -5,7 +5,7 @@ import com.hmdp.dto.*;
 import com.hmdp.entity.*;
 import java.util.*;
 
-/** 业务接口，命名与黑马点评 IShopService 保持一致。 */
+/** 完成接诊并查询宠物主人的就诊记录。 */
 public interface IMedicalRecordService extends IService<MedicalRecord> {
   void complete(long user, long id, MedicalRecordFormDTO input);
 

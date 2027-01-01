@@ -5,7 +5,7 @@ import com.hmdp.dto.*;
 import com.hmdp.entity.*;
 import java.util.*;
 
-/** 业务接口，命名与黑马点评 IShopService 保持一致。 */
+/** 查询和维护宠物主人的宠物档案。 */
 public interface IPetService extends IService<Pet> {
   List<Map<String, Object>> pets(long owner);
 
